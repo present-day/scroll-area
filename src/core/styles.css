@@ -118,7 +118,10 @@
   mask-composite: intersect;
 }
 
-/* Shadow: an overlay above the content and below the scrollbars. */
+/*
+ * Shadow: an overlay above the content and below the scrollbars, with one
+ * `.sa-edge` per side whose depth follows data-overflow-* like the fade.
+ */
 .sa-edge-shadow {
   --_sa-c: var(
     --scroll-area-shadow-color,
@@ -128,6 +131,10 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
+}
+
+/* An empty overlay (the markup before 0.2.0) draws all four edges itself. */
+.sa-edge-shadow:empty {
   background:
     linear-gradient(to bottom, var(--_sa-c), transparent) top / 100%
     var(--_sa-t) no-repeat,
@@ -137,6 +144,106 @@
     var(--_sa-b) no-repeat,
     linear-gradient(to right, var(--_sa-c), transparent) left / var(--_sa-l)
     100% no-repeat;
+}
+
+.sa-edge {
+  position: absolute;
+}
+
+.sa-edge[data-side="top"] {
+  inset: 0 0 auto;
+  height: var(--_sa-t);
+  background: linear-gradient(to bottom, var(--_sa-c), transparent);
+}
+
+.sa-edge[data-side="right"] {
+  inset: 0 0 0 auto;
+  width: var(--_sa-r);
+  background: linear-gradient(to left, var(--_sa-c), transparent);
+}
+
+.sa-edge[data-side="bottom"] {
+  inset: auto 0 0;
+  height: var(--_sa-b);
+  background: linear-gradient(to top, var(--_sa-c), transparent);
+}
+
+.sa-edge[data-side="left"] {
+  inset: 0 auto 0 0;
+  width: var(--_sa-l);
+  background: linear-gradient(to right, var(--_sa-c), transparent);
+}
+
+/*
+ * Where scroll timelines exist, each shadow edge also fades in over the first
+ * edge-size of scroll and out over the last. Opacity runs on the compositor,
+ * so the shadow keeps pace with the content. The fade can't do this: its
+ * depth is a mask length only the main thread can animate, which would
+ * repaint the mask every frame and stutter on phones.
+ *
+ * Timelines run from the inline start, so in RTL the left and right edges
+ * swap animations. An axis with nothing to scroll has an inactive timeline,
+ * and its edges fall back to the depth rules above.
+ */
+@supports (animation-timeline: scroll()) {
+  .sa-root:has(> .sa-edge-shadow) {
+    timeline-scope: --sa-block, --sa-inline;
+  }
+
+  .sa-root:has(> .sa-edge-shadow) > .sa-viewport {
+    scroll-timeline:
+      --sa-block block,
+      --sa-inline inline;
+  }
+
+  .sa-edge {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  .sa-edge[data-side="top"] {
+    animation-name: sa-edge-in;
+    animation-timeline: --sa-block;
+    animation-range: 0px var(--_sa-size);
+  }
+
+  .sa-edge[data-side="bottom"] {
+    animation-name: sa-edge-out;
+    animation-timeline: --sa-block;
+    animation-range: calc(100% - var(--_sa-size)) 100%;
+  }
+
+  .sa-edge[data-side="left"],
+  .sa-edge[data-side="right"]:dir(rtl) {
+    animation-name: sa-edge-in;
+    animation-timeline: --sa-inline;
+    animation-range: 0px var(--_sa-size);
+  }
+
+  .sa-edge[data-side="right"],
+  .sa-edge[data-side="left"]:dir(rtl) {
+    animation-name: sa-edge-out;
+    animation-timeline: --sa-inline;
+    animation-range: calc(100% - var(--_sa-size)) 100%;
+  }
+
+  @keyframes sa-edge-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sa-edge-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 .sa-scrollbar {

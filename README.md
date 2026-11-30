@@ -70,7 +70,7 @@ import { SCROLL_AREA_EDGE_EFFECT, ScrollArea } from '@present-day/scroll-area'
 ## Edge effects
 
 - **fade** masks the content itself, so it blends into any background with no color setup.
-- **shadow** draws `--scroll-area-shadow-color` over the edge. Use it when content should stay fully opaque.
+- **shadow** draws `--scroll-area-shadow-color` over the edge. Use it when content should stay fully opaque. In browsers with CSS scroll timelines, each edge fades in over the first `edgeSize` of scroll and out over the last, in step with the content. Elsewhere it eases in as soon as there is content past the edge.
 - **none** draws nothing.
 
 The [Fade over a busy background](https://present-day.github.io/scroll-area/?path=/story/scrollarea--transparent-fade) story shows the difference over a checkerboard: the fade lets the pattern through, and the shadow tints it.
@@ -103,7 +103,7 @@ Override these tokens on any ancestor:
 
 ## Building blocks
 
-`useScrollEdges(targetRef, { horizontal, vertical })` returns a callback ref for any scrolling element and mirrors its edges as `data-overflow-*` on the target. Each entry also exports its parts (`Root`, `Viewport`, `Scrollbar`, `Thumb`, `Corner`, and `Content` for Base UI) with the `sa-` classes applied, plus `mergeRefs`, for custom layouts.
+`useScrollEdges(targetRef, { horizontal, vertical })` returns a callback ref for any scrolling element and mirrors its edges as `data-overflow-*` on the target. Each entry also exports its parts (`Root`, `Viewport`, `Scrollbar`, `Thumb`, `Corner`, `EdgeShadow`, and `Content` for Base UI) with the `sa-` classes applied, plus `mergeRefs`, for custom layouts. Put `EdgeShadow` inside `Root`, after `Viewport`, for the shadow effect.
 
 ## Development
 

@@ -1,4 +1,5 @@
 // Library-agnostic API that every adapter entry re-exports.
+export { EdgeShadow } from './EdgeShadow'
 export { mergeRefs } from './mergeRefs'
 export {
   SCROLL_AREA_AXIS,

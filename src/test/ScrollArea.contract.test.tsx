@@ -33,6 +33,20 @@ describe.each(adapters)('%s ScrollArea', (_name, ScrollArea) => {
     expect(overlay).toHaveAttribute('aria-hidden', 'true')
   })
 
+  it('gives the shadow one edge per side, after the viewport', () => {
+    render(
+      <ScrollArea data-testid="root" edgeEffect="shadow">
+        content
+      </ScrollArea>,
+    )
+    const root = screen.getByTestId('root')
+    const sides = [...root.querySelectorAll('.sa-edge-shadow > .sa-edge')].map(
+      (edge) => edge.getAttribute('data-side'),
+    )
+    expect(sides).toEqual(['top', 'right', 'bottom', 'left'])
+    expect(root.querySelector('.sa-viewport ~ .sa-edge-shadow')).not.toBeNull()
+  })
+
   it('turns a numeric edgeSize into pixels', () => {
     render(
       <ScrollArea data-testid="root" edgeSize={40}>

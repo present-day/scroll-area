@@ -2,6 +2,7 @@ import type * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area'
 import clsx from 'clsx'
 import * as React from 'react'
 
+import { EdgeShadow } from '../core/EdgeShadow'
 import { mergeRefs } from '../core/mergeRefs'
 import { axesFor, rootStyle, type ScrollAreaSharedProps } from '../core/props'
 import { useScrollEdges } from '../core/useScrollEdges'
@@ -63,9 +64,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
         >
           {children}
         </Viewport>
-        {edgeEffect === 'shadow' ? (
-          <div className="sa-edge-shadow" aria-hidden="true" />
-        ) : null}
+        {edgeEffect === 'shadow' ? <EdgeShadow /> : null}
         {vertical ? (
           <Scrollbar orientation="vertical" className={classNames.scrollbar}>
             <Thumb className={classNames.thumb} />

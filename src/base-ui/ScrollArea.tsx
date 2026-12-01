@@ -3,6 +3,7 @@ import type { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-ar
 import clsx from 'clsx'
 import * as React from 'react'
 
+import { EdgeShadow } from '../core/EdgeShadow'
 import { mergeRefs } from '../core/mergeRefs'
 import {
   axesFor,
@@ -78,9 +79,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
         >
           <Content className={classNames.content}>{children}</Content>
         </Viewport>
-        {edgeEffect === 'shadow' ? (
-          <div className="sa-edge-shadow" aria-hidden="true" />
-        ) : null}
+        {edgeEffect === 'shadow' ? <EdgeShadow /> : null}
         {vertical ? (
           <Scrollbar
             orientation="vertical"

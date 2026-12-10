@@ -91,7 +91,7 @@
     "@base-ui/react": "^1.8.0",
     "@biomejs/biome": "^2.4.12",
     "@radix-ui/react-scroll-area": "^1.2.18",
-    "@storybook/addon-a11y": "^10.6.0",
+    "@storybook/addon-a11y": "^11.0.1",
     "@storybook/react-vite": "^10.6.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

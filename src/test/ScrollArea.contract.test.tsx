@@ -14,6 +14,12 @@ const adapters = [
 
 const overflowing = { scrollHeight: 300, clientHeight: 100, scrollTop: 50 }
 
+let childRenders = 0
+function Child() {
+  childRenders++
+  return <p>content</p>
+}
+
 describe.each(adapters)('%s ScrollArea', (_name, ScrollArea) => {
   it('defaults to the fade effect with no shadow overlay', () => {
     render(<ScrollArea data-testid="root">content</ScrollArea>)
@@ -121,18 +127,14 @@ describe.each(adapters)('%s ScrollArea', (_name, ScrollArea) => {
   })
 
   it('does not re-render children while scrolling', async () => {
-    let renders = 0
-    function Child() {
-      renders++
-      return <p>content</p>
-    }
+    childRenders = 0
     const viewportRef = createRef<HTMLDivElement>()
     render(
       <ScrollArea viewportRef={viewportRef}>
         <Child />
       </ScrollArea>,
     )
-    const before = renders
+    const before = childRenders
     const viewport = viewportRef.current as HTMLDivElement
 
     for (const scrollTop of [10, 50, 120]) {
@@ -141,7 +143,7 @@ describe.each(adapters)('%s ScrollArea', (_name, ScrollArea) => {
     }
     await nextFrame()
 
-    expect(renders).toBe(before)
+    expect(childRenders).toBe(before)
   })
 
   it('applies the reading direction', () => {

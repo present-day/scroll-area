@@ -120,7 +120,7 @@
 
 /* Opaque content makes it plain that the content fades, not the surface. */
 :is(.demo-frame--checkerboard, .demo-frame--stripes, .demo-frame--gradient)
-:is(.demo-list li, .demo-chip, .demo-grid span, .demo-prose p) {
+  :is(.demo-list li, .demo-chip, .demo-grid span, .demo-prose p) {
   background: light-dark(#fff, #1f2023);
 }
 

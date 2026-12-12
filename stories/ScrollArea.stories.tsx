@@ -325,3 +325,87 @@ export const AdaptersSideBySide: Story = {
     </div>
   ),
 }
+
+type OverviewPanel = {
+  label: string
+  props: ScrollAreaSharedProps
+  content: DemoContent
+  surface?: DemoSurface
+  height: number
+}
+
+const OVERVIEW_PANELS: OverviewPanel[] = [
+  {
+    label: 'edgeEffect="fade"',
+    props: { edgeEffect: 'fade' },
+    content: 'list',
+    height: 220,
+  },
+  {
+    label: 'edgeEffect="shadow"',
+    props: { edgeEffect: 'shadow' },
+    content: 'list',
+    height: 220,
+  },
+  {
+    label: 'edgeEffect="none"',
+    props: { edgeEffect: 'none' },
+    content: 'list',
+    height: 220,
+  },
+  {
+    label: 'axis="horizontal"',
+    props: { axis: 'horizontal' },
+    content: 'chips',
+    height: 56,
+  },
+  {
+    label: 'axis="horizontal" dir="rtl"',
+    props: { axis: 'horizontal', dir: 'rtl' },
+    content: 'chips',
+    height: 56,
+  },
+  {
+    label: 'edgeSize={48} over a busy surface',
+    props: { axis: 'horizontal', edgeSize: 48 },
+    content: 'chips',
+    surface: 'checkerboard',
+    height: 56,
+  },
+  {
+    label: 'axis="both" edgeEffect="shadow"',
+    props: { axis: 'both', edgeEffect: 'shadow' },
+    content: 'grid',
+    height: 200,
+  },
+  {
+    label: 'axis="both" scrollbars="always"',
+    props: { axis: 'both', scrollbars: 'always' },
+    content: 'grid',
+    height: 200,
+  },
+  {
+    label: 'scrollbars="hidden"',
+    props: { scrollbars: 'hidden' },
+    content: 'prose',
+    height: 200,
+  },
+]
+
+/** Every option at once, as captured for the README. */
+export const Overview: Story = {
+  render: () => (
+    <div className="demo-overview">
+      {OVERVIEW_PANELS.map(({ label, props, content, surface, height }) => (
+        <figure key={label}>
+          <figcaption className="demo-readout">{label}</figcaption>
+          <Frame surface={surface ?? 'card'} width={260} height={height}>
+            <ScrollArea {...props}>
+              <DemoContentView content={content} />
+            </ScrollArea>
+          </Frame>
+        </figure>
+      ))}
+    </div>
+  ),
+}

@@ -4,6 +4,13 @@ A Radix or Base UI scroll area that shows where more content is hidden, using an
 
 **[▶ Try it in Storybook](https://present-day.github.io/scroll-area/)**
 
+<picture>
+  <source srcset="https://raw.githubusercontent.com/present-day/scroll-area/main/docs/images/options.webp" type="image/webp" />
+  <img src="https://raw.githubusercontent.com/present-day/scroll-area/main/docs/images/options.gif" width="760" alt="Nine scroll areas, each labeled with its props, scroll to the end and back, first in light mode and then in dark. The fade, shadow and none edge effects on a list; horizontal chip rows in left-to-right, right-to-left, and with a 48px fade over a checkerboard; grids scrolling on both axes with a shadow and with scrollbars always shown; and prose with hidden scrollbars." />
+</picture>
+
+The [Overview](https://present-day.github.io/scroll-area/?path=/story/scrollarea--overview) story shows the same panels.
+
 [Cue Quest](https://cue.quest), our free map of bars and billiard spots with pool tables, uses it for the "Played this month" card rail. The edges fade while there's more to scroll and clear at each end.
 
 <img src="https://raw.githubusercontent.com/present-day/scroll-area/main/docs/images/cue-quest-card-rail.gif" width="390" alt="Cue Quest's Played this month rail of venue cards flicked to the end and back, with a fade on whichever edge has more cards beyond it" />

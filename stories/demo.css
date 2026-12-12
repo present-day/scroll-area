@@ -179,3 +179,17 @@
   gap: 12px;
   margin: 0;
 }
+
+.demo-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 260px);
+  inline-size: max-content;
+  gap: 20px 24px;
+}
+
+.demo-overview figure {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  margin: 0;
+}

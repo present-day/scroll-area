@@ -8,12 +8,12 @@ import { build } from 'esbuild'
 const BUDGETS = [
   {
     code: "export * from './dist/index.mjs'",
-    js: 1889,
+    js: 1897,
     css: 1418,
   },
   {
     code: "export * from './dist/base-ui.mjs'",
-    js: 2000,
+    js: 2006,
     css: 1418,
   },
 ]

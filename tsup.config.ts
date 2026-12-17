@@ -30,8 +30,8 @@ export default defineConfig({
   },
   // The stylesheet is its own entry; link it from each entry so app bundlers
   // load it with either adapter. Node can't load CSS, so the `node` condition
-  // in package.json serves it a copy without the link. Bundlers never reach
-  // that copy: they match the `module` condition above it first.
+  // in package.json serves it a copy without the link. App bundlers match the
+  // `module` condition above it first, and Bun its own `bun` condition.
   async onSuccess() {
     for (const name of ['index', 'base-ui']) {
       for (const [ext, line] of [
@@ -43,7 +43,8 @@ export default defineConfig({
         await writeFile(`dist/${name}.node.${ext}`, code)
         await writeFile(
           `dist/${name}.${ext}`,
-          code.replace('"use client";', `"use client";\n${line}`),
+          // On the same line, so the source map still lines up.
+          code.replace('"use client";', `"use client";${line}`),
         )
       }
     }

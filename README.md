@@ -40,7 +40,7 @@ export default function App() {
 }
 ```
 
-The scrolling part takes keyboard focus, so name it with `aria-label` or `aria-labelledby`.
+The scrolling part takes keyboard focus, so name it with `aria-label` or `aria-labelledby`. With a `role` or `render` of its own, the root keeps the name instead.
 
 Both adapters take the same props and produce the same DOM contract, so switching is an import change. Styles load automatically with either entry. To load them yourself instead, import `@present-day/scroll-area/styles.css`.
 

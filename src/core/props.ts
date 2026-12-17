@@ -76,13 +76,15 @@ export interface ScrollAreaSharedProps {
 
 type NameProps = {
   role?: string | undefined
+  render?: unknown
   'aria-label'?: string | undefined
   'aria-labelledby'?: string | undefined
 }
 
 /**
  * Splits off the props that name the area. They belong on the viewport, which
- * takes keyboard focus, unless the root was given a role of its own to name.
+ * takes keyboard focus, unless the root was given a role or an element of its
+ * own to name.
  */
 export function splitName<T extends NameProps>(rootProps: T) {
   const {
@@ -90,7 +92,7 @@ export function splitName<T extends NameProps>(rootProps: T) {
     'aria-labelledby': labelledBy,
     ...rest
   } = rootProps
-  if (rootProps.role || (!label && !labelledBy))
+  if (rootProps.role || rootProps.render || (!label && !labelledBy))
     return { root: rootProps, viewport: {} }
   return {
     root: rest,

@@ -138,23 +138,40 @@ for (const adapter of ['radix', 'base-ui']) {
       await expectNoAxeViolations(page)
     })
 
-    test('a wheel takes over a smooth scroll', async ({ page }, {
+    test('a wheel turns a scroll around midway', async ({ page }, {
       project,
     }) => {
       test.skip(project.name === 'touch')
       await page.goto(url())
       await viewport(page).hover()
-      await viewport(page).evaluate((el) =>
-        el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }),
+      // Chromium lets a wheel interrupt a scroll from the keyboard, but never one
+      // from code, on any element.
+      const started = viewport(page).evaluate(
+        (el) =>
+          new Promise<number>((resolve) => {
+            el.addEventListener('scroll', () => resolve(el.scrollTop), {
+              once: true,
+            })
+          }),
       )
-      await page.waitForTimeout(120)
+      const end = await viewport(page).evaluate(
+        (el) => el.scrollHeight - el.clientHeight,
+      )
+      if (project.name === 'chromium') {
+        await viewport(page).focus()
+        await page.keyboard.press('End')
+      } else
+        await viewport(page).evaluate((el) =>
+          el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }),
+        )
+      expect(await started).toBeLessThan(end / 2)
       for (let i = 0; i < 5; i++) {
         await page.mouse.wheel(0, -2000)
         await page.waitForTimeout(16)
       }
       await settled(viewport(page))
-      // Firefox lets the canceled scroll drift up to about 80px, on any element.
-      expect(await top(page)).toBeLessThan(100)
+      // Firefox lets the canceled scroll drift on a little, on any element.
+      expect(await top(page)).toBeLessThan(end / 4)
     })
 
     test('a finger stops a fling', async ({ page }, { project }) => {

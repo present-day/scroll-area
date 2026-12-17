@@ -70,9 +70,8 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
           viewport.scrollHeight - viewport.clientHeight > TOLERANCE) ||
         (horizontal && viewport.scrollWidth - viewport.clientWidth > TOLERANCE)
       // Even an unchanged write would restyle the page on every scroll frame.
-      if (overflows === viewport.hasAttribute('tabindex')) return
-      if (overflows) viewport.tabIndex = 0
-      else viewport.removeAttribute('tabindex')
+      if (!overflows) viewport.removeAttribute('tabindex')
+      else if (viewport.tabIndex !== 0) viewport.tabIndex = 0
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(apply)

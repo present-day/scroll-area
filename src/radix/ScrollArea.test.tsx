@@ -31,6 +31,16 @@ describe('Radix ScrollArea', () => {
     expect(viewport).not.toHaveAttribute('tabindex')
   })
 
+  it('joins the tab order even if the element was taken out of it', async () => {
+    const viewportRef = createRef<HTMLDivElement>()
+    render(<ScrollArea viewportRef={viewportRef}>content</ScrollArea>)
+    const viewport = viewportRef.current as HTMLDivElement
+    viewport.tabIndex = -1
+    stubMetrics(viewport, { scrollHeight: 300, clientHeight: 100 })
+    await resize()
+    expect(viewport).toHaveAttribute('tabindex', '0')
+  })
+
   it('stays in the tab order while scrolling a tiny overflow', async () => {
     const viewportRef = createRef<HTMLDivElement>()
     render(<ScrollArea viewportRef={viewportRef}>content</ScrollArea>)

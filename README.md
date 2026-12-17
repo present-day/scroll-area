@@ -42,7 +42,7 @@ export default function App() {
 
 The scrolling part takes keyboard focus, so name it with `aria-label` or `aria-labelledby`. With a `role` or `render` of its own, the root keeps the name instead.
 
-Both adapters take the same props and produce the same DOM contract, so switching is an import change. Styles load automatically with either entry. To load them yourself instead, import `@present-day/scroll-area/styles.css`.
+Both adapters take the same props and produce the same DOM contract, so switching is an import change. Styles load automatically with either entry through a bundler. Plain Node can't load CSS, so a page that Node renders without one needs the stylesheet linked. To load them yourself instead, import `@present-day/scroll-area/styles.css`.
 
 ## Props
 

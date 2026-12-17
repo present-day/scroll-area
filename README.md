@@ -76,7 +76,8 @@ import { SCROLL_AREA_EDGE_EFFECT, ScrollArea } from '@present-day/scroll-area'
 | Content wrapper | hidden `display: table` div | `Content` part (`classNames.content`) |
 | `scrollbar="hover" \| "scroll"` | handled by Radix (`scrollHideDelay`) | CSS, keyed off Base UI's `data-hovering` / `data-scrolling` |
 | RTL | `dir` attribute | `dir` attribute plus a `DirectionProvider` when `dir` is set |
-| Keyboard | viewport not focusable | viewport focusable while it overflows |
+
+In both adapters the viewport joins the tab order while it overflows, so the keyboard can scroll it.
 
 ## Edge effects
 

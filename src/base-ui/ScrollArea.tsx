@@ -10,6 +10,7 @@ import {
   rootStyle,
   type ScrollAreaClassNames,
   type ScrollAreaSharedProps,
+  splitName,
 } from '../core/props'
 import { useScrollEdges } from '../core/useScrollEdges'
 import { Content, Corner, Root, Scrollbar, Thumb, Viewport } from './parts'
@@ -45,6 +46,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
   ) {
     const rootRef = React.useRef<HTMLDivElement>(null)
     const { horizontal, vertical } = axesFor(axis)
+    const name = splitName(rootProps)
     // Base UI sets its own logical `data-overflow-x-start` etc. The shared hook
     // adds the physical `data-overflow-*` attributes the stylesheet keys off.
     const edgesRef = useScrollEdges<HTMLDivElement>(rootRef, {
@@ -64,7 +66,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
 
     const area = (
       <Root
-        {...rootProps}
+        {...name.root}
         ref={mergedRootRef}
         dir={dir}
         data-edge-effect={edgeEffect}
@@ -73,6 +75,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
         style={rootStyle(style, edgeSize)}
       >
         <Viewport
+          {...name.viewport}
           ref={mergedViewportRef}
           className={classNames.viewport}
           onScroll={onScroll}

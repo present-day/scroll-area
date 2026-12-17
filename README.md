@@ -24,13 +24,23 @@ bun add @present-day/scroll-area @base-ui/react
 ```
 
 ```tsx
-import { ScrollArea } from '@present-day/scroll-area'         // Radix (also '/radix')
-import { ScrollArea } from '@present-day/scroll-area/base-ui' // Base UI
+// With Base UI, import from '@present-day/scroll-area/base-ui' instead.
+import { ScrollArea } from '@present-day/scroll-area'
 
-<div style={{ height: 320 }}>
-  <ScrollArea edgeEffect="shadow">{items}</ScrollArea>
-</div>
+export default function App() {
+  return (
+    <div style={{ height: 320 }}>
+      <ScrollArea edgeEffect="shadow" aria-label="Songs">
+        {Array.from({ length: 40 }, (_, i) => (
+          <p key={i}>Song {i + 1}</p>
+        ))}
+      </ScrollArea>
+    </div>
+  )
+}
 ```
+
+The scrolling part takes keyboard focus, so name it with `aria-label` or `aria-labelledby`.
 
 Both adapters take the same props and produce the same DOM contract, so switching is an import change. Styles load automatically with either entry. To load them yourself instead, import `@present-day/scroll-area/styles.css`.
 
@@ -123,6 +133,8 @@ Override these tokens on any ancestor:
 bun run storybook   # http://localhost:6006 (toolbar: Theme, Adapter)
 bun run test
 bun run build
+bun run test:e2e   # Chromium, Firefox and WebKit; run `bunx playwright install` once first
+bun run test:size   # fails when the gzipped size is over its budget
 ```
 
 ## Made by Present Day

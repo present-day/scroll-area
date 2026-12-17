@@ -74,6 +74,34 @@ export interface ScrollAreaSharedProps {
   onScroll?: UIEventHandler<HTMLDivElement>
 }
 
+type NameProps = {
+  role?: string | undefined
+  'aria-label'?: string | undefined
+  'aria-labelledby'?: string | undefined
+}
+
+/**
+ * Splits off the props that name the area. They belong on the viewport, which
+ * takes keyboard focus, unless the root was given a role of its own to name.
+ */
+export function splitName<T extends NameProps>(rootProps: T) {
+  const {
+    'aria-label': label,
+    'aria-labelledby': labelledBy,
+    ...rest
+  } = rootProps
+  if (rootProps.role || (!label && !labelledBy))
+    return { root: rootProps, viewport: {} }
+  return {
+    root: rest,
+    viewport: {
+      role: 'region',
+      'aria-label': label,
+      'aria-labelledby': labelledBy,
+    },
+  }
+}
+
 type StyleWithVars = CSSProperties & Record<`--${string}`, string>
 
 export function axesFor(axis: ScrollAreaAxis): ScrollAxes {

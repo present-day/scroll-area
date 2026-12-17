@@ -64,7 +64,12 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
         target.toggleAttribute(`data-overflow-${side}`, edges[side])
       }
       if (!focusable) return
-      if (EDGE_SIDES.some((side) => edges[side])) viewport.tabIndex = 0
+      // Not the edges: with a tiny overflow, neither edge is past the tolerance mid-scroll.
+      const overflows =
+        (vertical &&
+          viewport.scrollHeight - viewport.clientHeight > TOLERANCE) ||
+        (horizontal && viewport.scrollWidth - viewport.clientWidth > TOLERANCE)
+      if (overflows) viewport.tabIndex = 0
       else viewport.removeAttribute('tabindex')
     }
     const schedule = () => {
@@ -81,6 +86,7 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
       cancelAnimationFrame(frame)
       viewport.removeEventListener('scroll', schedule)
       observer.disconnect()
+      if (focusable) viewport.removeAttribute('tabindex')
     }
   }, [viewport, targetRef, horizontal, vertical, focusable])
 

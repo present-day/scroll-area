@@ -115,7 +115,7 @@ Override these tokens on any ancestor:
 
 ## Building blocks
 
-`useScrollEdges(targetRef, { horizontal, vertical })` returns a callback ref for any scrolling element and mirrors its edges as `data-overflow-*` on the target. Each entry also exports its parts (`Root`, `Viewport`, `Scrollbar`, `Thumb`, `Corner`, `EdgeShadow`, and `Content` for Base UI) with the `sa-` classes applied, plus `mergeRefs`, for custom layouts. Put `EdgeShadow` inside `Root`, after `Viewport`, for the shadow effect.
+`useScrollEdges(targetRef, { horizontal, vertical })` returns a callback ref for any scrolling element and mirrors its edges as `data-overflow-*` on the target. Pass `focusable: true` as well to put the element in the tab order while it overflows; the hook then controls its `tabindex`. Each entry also exports its parts (`Root`, `Viewport`, `Scrollbar`, `Thumb`, `Corner`, `EdgeShadow`, and `Content` for Base UI) with the `sa-` classes applied, plus `mergeRefs`, for custom layouts. Put `EdgeShadow` inside `Root`, after `Viewport`, for the shadow effect.
 
 ## Development
 

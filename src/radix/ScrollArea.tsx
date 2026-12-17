@@ -37,6 +37,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
     const edgesRef = useScrollEdges<HTMLDivElement>(rootRef, {
       horizontal,
       vertical,
+      focusable: true,
     })
     // Memoized so React doesn't detach and reattach the refs on every render.
     const mergedRootRef = React.useMemo(() => mergeRefs(ref, rootRef), [ref])

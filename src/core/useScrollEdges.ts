@@ -36,11 +36,18 @@ export function measureEdges(el: HTMLElement, axes: ScrollAxes): Edges {
  * them as `data-overflow-{side}` attributes on `targetRef`. Writes go straight
  * to the DOM, so scrolling never re-renders React.
  *
+ * With `focusable`, the element joins the tab order while it overflows, because
+ * not every browser makes scrolling elements keyboard-focusable on its own.
+ *
  * Returns a callback ref for the scrolling element.
  */
 export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
   targetRef: RefObject<HTMLElement | null>,
-  { horizontal, vertical }: ScrollAxes,
+  {
+    horizontal,
+    vertical,
+    focusable = false,
+  }: ScrollAxes & { focusable?: boolean },
 ): (node: T | null) => void {
   const [viewport, setViewport] = useState<T | null>(null)
 
@@ -56,6 +63,14 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
       for (const side of EDGE_SIDES) {
         target.toggleAttribute(`data-overflow-${side}`, edges[side])
       }
+      if (!focusable) return
+      // Not the edges: with a tiny overflow, neither edge is past the tolerance mid-scroll.
+      const overflows =
+        (vertical &&
+          viewport.scrollHeight - viewport.clientHeight > TOLERANCE) ||
+        (horizontal && viewport.scrollWidth - viewport.clientWidth > TOLERANCE)
+      if (overflows) viewport.tabIndex = 0
+      else viewport.removeAttribute('tabindex')
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(apply)
@@ -71,8 +86,9 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
       cancelAnimationFrame(frame)
       viewport.removeEventListener('scroll', schedule)
       observer.disconnect()
+      if (focusable) viewport.removeAttribute('tabindex')
     }
-  }, [viewport, targetRef, horizontal, vertical])
+  }, [viewport, targetRef, horizontal, vertical, focusable])
 
   return setViewport
 }

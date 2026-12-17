@@ -76,7 +76,8 @@ import { SCROLL_AREA_EDGE_EFFECT, ScrollArea } from '@present-day/scroll-area'
 | Content wrapper | hidden `display: table` div | `Content` part (`classNames.content`) |
 | `scrollbar="hover" \| "scroll"` | handled by Radix (`scrollHideDelay`) | CSS, keyed off Base UI's `data-hovering` / `data-scrolling` |
 | RTL | `dir` attribute | `dir` attribute plus a `DirectionProvider` when `dir` is set |
-| Keyboard | viewport not focusable | viewport focusable while it overflows |
+
+In both adapters the viewport joins the tab order while it overflows, so the keyboard can scroll it.
 
 ## Edge effects
 
@@ -114,7 +115,7 @@ Override these tokens on any ancestor:
 
 ## Building blocks
 
-`useScrollEdges(targetRef, { horizontal, vertical })` returns a callback ref for any scrolling element and mirrors its edges as `data-overflow-*` on the target. Each entry also exports its parts (`Root`, `Viewport`, `Scrollbar`, `Thumb`, `Corner`, `EdgeShadow`, and `Content` for Base UI) with the `sa-` classes applied, plus `mergeRefs`, for custom layouts. Put `EdgeShadow` inside `Root`, after `Viewport`, for the shadow effect.
+`useScrollEdges(targetRef, { horizontal, vertical })` returns a callback ref for any scrolling element and mirrors its edges as `data-overflow-*` on the target. Pass `focusable: true` as well to put the element in the tab order while it overflows; the hook then controls its `tabindex`. Each entry also exports its parts (`Root`, `Viewport`, `Scrollbar`, `Thumb`, `Corner`, `EdgeShadow`, and `Content` for Base UI) with the `sa-` classes applied, plus `mergeRefs`, for custom layouts. Put `EdgeShadow` inside `Root`, after `Viewport`, for the shadow effect.
 
 ## Development
 

@@ -89,7 +89,7 @@
 }
 
 .sa-viewport:focus-visible {
-  /* Base UI makes an overflowing viewport focusable; the root clips outer outlines. */
+  /* An overflowing viewport is focusable; the root clips outer outlines. */
   outline: 2px solid Highlight;
   outline-offset: -2px;
 }

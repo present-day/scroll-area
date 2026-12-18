@@ -147,7 +147,7 @@
     "@axe-core/playwright": "4.14.1",
     "@base-ui/react": "^1.8.0",
     "@biomejs/biome": "^2.4.12",
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.66.0",
     "@radix-ui/react-scroll-area": "^1.2.18",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",

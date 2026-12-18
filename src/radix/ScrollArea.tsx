@@ -4,7 +4,12 @@ import * as React from 'react'
 
 import { EdgeShadow } from '../core/EdgeShadow'
 import { mergeRefs } from '../core/mergeRefs'
-import { axesFor, rootStyle, type ScrollAreaSharedProps } from '../core/props'
+import {
+  axesFor,
+  rootStyle,
+  type ScrollAreaSharedProps,
+  splitName,
+} from '../core/props'
 import { useScrollEdges } from '../core/useScrollEdges'
 import { Corner, Root, Scrollbar, Thumb, Viewport } from './parts'
 
@@ -34,6 +39,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
   ) {
     const rootRef = React.useRef<HTMLDivElement>(null)
     const { horizontal, vertical } = axesFor(axis)
+    const name = splitName(rootProps)
     const edgesRef = useScrollEdges<HTMLDivElement>(rootRef, {
       horizontal,
       vertical,
@@ -48,7 +54,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
 
     return (
       <Root
-        {...rootProps}
+        {...name.root}
         ref={mergedRootRef}
         // Radix only lets the viewport scroll while a scrollbar is mounted, so
         // "hidden" keeps them mounted and the stylesheet hides them.
@@ -59,6 +65,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
         style={rootStyle(style, edgeSize)}
       >
         <Viewport
+          {...name.viewport}
           ref={mergedViewportRef}
           className={classNames.viewport}
           onScroll={onScroll}

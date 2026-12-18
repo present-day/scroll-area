@@ -19,7 +19,7 @@ export function measureEdges(el: HTMLElement, axes: ScrollAxes): Edges {
   const { scrollTop, scrollHeight, clientHeight, scrollWidth, clientWidth } = el
   const maxLeft = scrollWidth - clientWidth
   // In RTL, scrollLeft is 0 at the right edge and goes negative toward the left.
-  const rtl = getComputedStyle(el).direction === 'rtl'
+  const rtl = axes.horizontal && getComputedStyle(el).direction === 'rtl'
   const fromLeft = rtl ? maxLeft + el.scrollLeft : el.scrollLeft
 
   return {
@@ -69,8 +69,9 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
         (vertical &&
           viewport.scrollHeight - viewport.clientHeight > TOLERANCE) ||
         (horizontal && viewport.scrollWidth - viewport.clientWidth > TOLERANCE)
-      if (overflows) viewport.tabIndex = 0
-      else viewport.removeAttribute('tabindex')
+      // Even an unchanged write would restyle the page on every scroll frame.
+      if (!overflows) viewport.removeAttribute('tabindex')
+      else if (viewport.tabIndex !== 0) viewport.tabIndex = 0
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(apply)

@@ -1,0 +1,53 @@
+import path from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { build } from 'esbuild'
+
+// Gzipped bytes an app ships for each import, peer dependencies left out. Each
+// budget is the size when it was last set plus 5%. If a change is worth more,
+// raise the number in the same pull request.
+const BUDGETS = [
+  {
+    code: "export * from './dist/index.mjs'",
+    js: 1897,
+    css: 1418,
+  },
+  {
+    code: "export * from './dist/base-ui.mjs'",
+    js: 2006,
+    css: 1418,
+  },
+]
+
+let over = false
+for (const { code, js, css = 0 } of BUDGETS) {
+  const { outputFiles } = await build({
+    stdin: { contents: code, resolveDir: path.join(import.meta.dirname, '..') },
+    bundle: true,
+    minify: true,
+    write: false,
+    format: 'esm',
+    outdir: '/',
+    external: [
+      'react',
+      'react-dom',
+      '@radix-ui/react-scroll-area',
+      '@base-ui/react',
+    ],
+  })
+  const size = (extension) =>
+    outputFiles
+      .filter((file) => file.path.endsWith(extension))
+      .reduce((sum, file) => sum + gzipSync(file.contents).length, 0)
+  for (const [extension, budget] of [
+    ['.js', js],
+    ['.css', css],
+  ]) {
+    const actual = size(extension)
+    if (!actual && !budget) continue
+    if (actual > budget) over = true
+    console.log(
+      `${actual > budget ? 'OVER' : 'ok'}  ${actual} of ${budget} bytes of ${extension}: ${code}`,
+    )
+  }
+}
+if (over) process.exitCode = 1

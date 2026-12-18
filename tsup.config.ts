@@ -1,3 +1,4 @@
+import { readFile, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
@@ -23,13 +24,29 @@ export default defineConfig({
     '@radix-ui/react-scroll-area',
     /^@base-ui\/react/,
   ],
-  // The stylesheet is its own entry; link it from every JS file so app
-  // bundlers load it with either adapter. The components are client-only.
-  banner: ({ format }) =>
-    format === 'esm'
-      ? { js: '"use client";\nimport "./styles.css";' }
-      : { js: '"use client";\nrequire("./styles.css");' },
+  banner: { js: '"use client";' },
   esbuildOptions(options) {
     options.jsx = 'automatic'
+  },
+  // The stylesheet is its own entry; link it from each entry so app bundlers
+  // load it with either adapter. Node can't load CSS, so the `node` condition
+  // in package.json serves it a copy without the link. App bundlers match the
+  // `module` condition above it first, and Bun its own `bun` condition.
+  async onSuccess() {
+    for (const name of ['index', 'base-ui']) {
+      for (const [ext, line] of [
+        ['mjs', 'import "./styles.css";'],
+        ['js', 'require("./styles.css");'],
+      ] as const) {
+        const code = await readFile(`dist/${name}.${ext}`, 'utf8')
+        if (code.includes(line)) continue
+        await writeFile(`dist/${name}.node.${ext}`, code)
+        await writeFile(
+          `dist/${name}.${ext}`,
+          // On the same line, so the source map still lines up.
+          code.replace('"use client";', `"use client";${line}`),
+        )
+      }
+    }
   },
 })

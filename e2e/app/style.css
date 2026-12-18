@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  font:
+    1rem / 1.4 system-ui,
+    sans-serif;
+}
+h1 {
+  margin: 0.5rem;
+  font-size: 1.25rem;
+}
+.box {
+  width: min(100%, 360px);
+  height: 200px;
+}
+.item {
+  padding: 12px;
+}
+.row {
+  display: flex;
+  width: max-content;
+}
+.cell {
+  width: 120px;
+  padding: 12px;
+}
+.page {
+  height: 200vh;
+}

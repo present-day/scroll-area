@@ -7,6 +7,24 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "module": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "bun": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "node": {
+        "import": {
+          "types": "./dist/index.d.mts",
+          "default": "./dist/index.node.mjs"
+        },
+        "require": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.node.js"
+        }
+      },
       "import": {
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
@@ -17,6 +35,24 @@
       }
     },
     "./radix": {
+      "module": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "bun": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "node": {
+        "import": {
+          "types": "./dist/index.d.mts",
+          "default": "./dist/index.node.mjs"
+        },
+        "require": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.node.js"
+        }
+      },
       "import": {
         "types": "./dist/index.d.mts",
         "default": "./dist/index.mjs"
@@ -27,6 +63,24 @@
       }
     },
     "./base-ui": {
+      "module": {
+        "types": "./dist/base-ui.d.mts",
+        "default": "./dist/base-ui.mjs"
+      },
+      "bun": {
+        "types": "./dist/base-ui.d.mts",
+        "default": "./dist/base-ui.mjs"
+      },
+      "node": {
+        "import": {
+          "types": "./dist/base-ui.d.mts",
+          "default": "./dist/base-ui.node.mjs"
+        },
+        "require": {
+          "types": "./dist/base-ui.d.ts",
+          "default": "./dist/base-ui.node.js"
+        }
+      },
       "import": {
         "types": "./dist/base-ui.d.mts",
         "default": "./dist/base-ui.mjs"
@@ -53,9 +107,11 @@
     "prepublishOnly": "bun run build",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc --noEmit && tsc --noEmit -p e2e",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:size": "node scripts/size.mjs",
+    "test:e2e": "playwright test --config e2e"
   },
   "keywords": [
     "react",
@@ -88,8 +144,10 @@
     "clsx": "^2.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@base-ui/react": "^1.8.0",
     "@biomejs/biome": "^2.4.12",
+    "@playwright/test": "1.65.0",
     "@radix-ui/react-scroll-area": "^1.2.18",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
@@ -98,6 +156,7 @@
     "@types/node": "^26.6.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
     "happy-dom": "^20.9.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

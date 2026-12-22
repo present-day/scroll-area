@@ -3,9 +3,7 @@ import clsx from 'clsx'
 import * as React from 'react'
 
 type ClassName<State> =
-  | string
-  | ((state: State) => string | undefined)
-  | undefined
+  string | ((state: State) => string | undefined) | undefined
 
 /** Prepends a base class, preserving Base UI's state-callback form. */
 function withBase<State>(base: string, className: ClassName<State>) {

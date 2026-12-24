@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { useRef } from 'react'
 import { describe, expect, it } from 'vitest'
 
@@ -104,6 +104,21 @@ function Harness({ axes }: { axes: ScrollAxes }) {
   )
 }
 
+function Items({ count }: { count: number }) {
+  const target = useRef<HTMLDivElement>(null)
+  const viewportRef = useScrollEdges(target, both)
+  return (
+    <div ref={target} data-testid="target">
+      <div ref={viewportRef} data-testid="viewport">
+        {Array.from({ length: count }, (_, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: never reordered
+          <p key={i} data-testid={`item-${i}`} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 describe('useScrollEdges', () => {
   it('writes edge attributes to the target after a scroll', async () => {
     render(<Harness axes={both} />)
@@ -131,6 +146,26 @@ describe('useScrollEdges', () => {
     const observed = [...resizeObservers].flatMap((o) => [...o.targets])
     expect(observed).toContain(screen.getByTestId('viewport'))
     expect(observed).toContain(screen.getByTestId('content'))
+  })
+
+  it('notices children added next to the first', async () => {
+    const { rerender } = render(<Items count={2} />)
+    const observed = () => [...resizeObservers].flatMap((o) => [...o.targets])
+    expect(observed()).toContain(screen.getByTestId('item-1'))
+    stubMetrics(screen.getByTestId('viewport'), {
+      scrollHeight: 300,
+      clientHeight: 100,
+    })
+    rerender(<Items count={3} />)
+    await waitFor(() =>
+      expect(screen.getByTestId('target')).toHaveAttribute(
+        'data-overflow-bottom',
+      ),
+    )
+    expect(observed()).toContain(screen.getByTestId('item-2'))
+    const removed = screen.getByTestId('item-2')
+    rerender(<Items count={2} />)
+    await waitFor(() => expect(observed()).not.toContain(removed))
   })
 
   it('re-measures when the observed size changes', async () => {

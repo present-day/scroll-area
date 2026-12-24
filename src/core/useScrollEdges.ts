@@ -81,12 +81,23 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
     viewport.addEventListener('scroll', schedule, { passive: true })
     const observer = new ResizeObserver(schedule)
     observer.observe(viewport)
-    if (viewport.firstElementChild) observer.observe(viewport.firstElementChild)
+    for (const child of viewport.children) observer.observe(child)
+    const children = new MutationObserver((records) => {
+      for (const { addedNodes, removedNodes } of records) {
+        for (const node of removedNodes)
+          if (node instanceof Element) observer.unobserve(node)
+        for (const node of addedNodes)
+          if (node instanceof Element) observer.observe(node)
+      }
+      schedule()
+    })
+    children.observe(viewport, { childList: true })
 
     return () => {
       cancelAnimationFrame(frame)
       viewport.removeEventListener('scroll', schedule)
       observer.disconnect()
+      children.disconnect()
       if (focusable) viewport.removeAttribute('tabindex')
     }
   }, [viewport, targetRef, horizontal, vertical, focusable])

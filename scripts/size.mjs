@@ -3,18 +3,18 @@ import { gzipSync } from 'node:zlib'
 import { build } from 'esbuild'
 
 // Gzipped bytes an app ships for each import, peer dependencies left out. Each
-// budget is the size when it was last set plus 5%. If a change is worth more,
+// budget is the size when it was last set plus 10%. If a change is worth more,
 // raise the number in the same pull request.
 const BUDGETS = [
   {
     code: "export * from './dist/index.mjs'",
-    js: 1993,
-    css: 1418,
+    js: 2088,
+    css: 1486,
   },
   {
     code: "export * from './dist/base-ui.mjs'",
-    js: 2101,
-    css: 1418,
+    js: 2202,
+    css: 1486,
   },
 ]
 

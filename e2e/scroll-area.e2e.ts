@@ -113,6 +113,7 @@ for (const adapter of ['radix', 'base-ui']) {
 
     test('the keyboard reaches and scrolls everything', async ({ page }) => {
       await page.goto(url())
+      await expect(viewport(page)).toHaveAttribute('tabindex', '0')
       await page.keyboard.press('Tab')
       await expect(viewport(page)).toBeFocused()
       const outline = await viewport(page).evaluate(

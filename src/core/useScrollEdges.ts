@@ -1,4 +1,5 @@
-import { type RefObject, useLayoutEffect, useState } from 'react'
+import { type RefObject, useState } from 'react'
+import { useIsoLayoutEffect } from './useIsoLayoutEffect'
 
 export type ScrollAxes = { horizontal: boolean; vertical: boolean }
 export type EdgeSide = 'top' | 'right' | 'bottom' | 'left'
@@ -51,7 +52,7 @@ export function useScrollEdges<T extends HTMLElement = HTMLDivElement>(
 ): (node: T | null) => void {
   const [viewport, setViewport] = useState<T | null>(null)
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if (!viewport) return
 
     let frame = 0

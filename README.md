@@ -84,7 +84,7 @@ import { SCROLL_AREA_EDGE_EFFECT, ScrollArea } from '@present-day/scroll-area'
 | --- | --- | --- |
 | Composition | `asChild` | `render` |
 | Content wrapper | hidden `display: table` div | `Content` part (`classNames.content`) |
-| `scrollbar="hover" \| "scroll"` | handled by Radix (`scrollHideDelay`) | CSS, keyed off Base UI's `data-hovering` / `data-scrolling` |
+| `scrollbars="hover" \| "scroll"` | handled by Radix (`scrollHideDelay`) | CSS, keyed off Base UI's `data-hovering` / `data-scrolling` |
 | RTL | `dir` attribute | `dir` attribute plus a `DirectionProvider` when `dir` is set |
 
 In both adapters the viewport joins the tab order while it overflows, so the keyboard can scroll it.
